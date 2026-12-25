@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee5d8">
+<title>The Cozy Project</title>
+<style>
+:root{--cream:#f7f2e9;--paper:#fffdf8;--ink:#4c3b2e;--muted:#8c7b6b;--brown:#8a674e;--tan:#e9ddcd;--line:#e7dccd;--sage:#89917a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:920px;margin:auto;padding:24px 17px 60px}.hero{background:linear-gradient(135deg,#e9ddcd,#d9c7b1);border-radius:25px;padding:34px 25px;text-align:center;position:relative;overflow:hidden}
+.kicker{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#735b47}.hero h1{font-size:clamp(38px,8vw,64px);font-weight:400;margin:12px 0 8px}.hero p{margin:0;color:#705c4b;font-size:16px}.leaf{font-size:25px;opacity:.65}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:21px;margin-top:17px;box-shadow:0 5px 18px #5b41200a}
+h2{font-size:22px;font-weight:400;margin:0 0 15px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{font:12px Arial,sans-serif;letter-spacing:.5px;color:var(--muted);display:block;margin-bottom:6px}
+select,button,input{font:14px Arial,sans-serif}select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)}
+button{border:0;border-radius:999px;padding:12px 17px;background:var(--brown);color:white;cursor:pointer}button.secondary{background:var(--tan);color:var(--ink)}button.ghost{background:transparent;color:var(--brown);border:1px solid var(--line)}button:active{transform:scale(.98)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.result{background:#f3ece2;border-radius:17px;padding:22px;margin-top:16px;min-height:145px}.result small{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.result h3{font-size:30px;font-weight:400;margin:9px 0}.result p{margin:0;color:#756352;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fffefa}.tile strong{font-size:17px;font-weight:400}.tile p{font:13px Arial,sans-serif;color:var(--muted);line-height:1.4;margin:7px 0 11px}.tile button{padding:8px 12px;font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font:13px Arial,sans-serif}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font:12px Arial,sans-serif;background:#f1e9de;border-radius:99px;padding:7px 10px;color:#715a45}
+.list{padding-left:20px;line-height:1.9}.list li{padding-left:4px}.check{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font:14px Arial,sans-serif}.check input{accent-color:var(--brown);margin-top:3px}
+.timer{text-align:center;background:#f3ece2;border-radius:16px;padding:20px}.clock{font-size:48px;margin:8px}.footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;margin-top:25px}
+@media(max-width:560px){.controls,.grid{grid-template-columns:1fr}.hero{padding:29px 18px}.panel{padding:17px}.wrap{padding:15px 12px 45px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="leaf">✿　☁　✿</div><div class="kicker">a little space for lovely things</div><h1>The Cozy Project</h1><p>Let a little bit of fate decide what you do today.</p></header>
+<section class="panel">
+<h2>What are we feeling?</h2>
+<div class="controls">
+<div><label for="mood">MOOD</label><select id="mood"><option value="any">Any mood</option><option value="cozy">Cozy</option><option value="creative">Creative</option><option value="productive">Productive</option></select></div>
+<div><label for="level">ENERGY LEVEL</label><select id="level"><option value="easy">Easy day</option><option value="medium">A little motivated</option><option value="spicy">Let's do something</option></select></div>
+</div>
+<div class="actions"><button id="pick">✧ Pick my activity</button><button class="secondary" id="challenge">Give me a little challenge</button><button class="ghost" id="focus">Pick a focus method</button></div>
+<div class="result" aria-live="polite"><small>YOUR LITTLE PLAN</small><h3 id="chosen">Waiting for fate...</h3><p id="description">Tap the button and see what the day has planned for you.</p></div>
+<div class="actions"><button class="secondary" id="favorite">♡ Save favorite</button><button class="ghost" id="again">Pick another</button></div>
+</section>
+<section class="panel"><div class="row"><h2>Activity jar</h2><span class="muted" id="count"></span></div><div class="grid" id="activities"></div></section>
+<section class="panel"><div class="row"><h2>My little bucket list</h2><span class="muted">your ideas to try</span></div><div id="bucket"></div><div class="actions"><input id="newItem" placeholder="Add an idea..." style="flex:1;min-width:130px;padding:11px;border:1px solid var(--line);border-radius:12px;background:#fffdf8"><button id="addItem">Add</button></div></section>
+<section class="panel"><div class="row"><h2>Saved favorites</h2><span class="muted">♡</span></div><div id="favorites" class="chips"><span class="muted">Nothing saved yet.</span></div></section>
+<section class="panel"><h2>A gentle focus timer</h2><div class="timer"><div class="muted">A little time just for you</div><div class="clock" id="clock">25:00</div><div class="chips" style="justify-content:center"><button class="secondary" data-min="15">15 min</button><button class="secondary" data-min="25">25 min</button><button class="secondary" data-min="30">30 min</button><button class="secondary" data-min="45">45 min</button></div><div class="actions" style="justify-content:center"><button id="start">Start</button><button class="ghost" id="reset">Reset</button></div></div></section>
+<section class="panel"><h2>Recent little adventures</h2><ol class="list" id="history"><li class="muted">Your activity history will show up here.</li></ol></section>
+<div class="footer">made for slow days, creative days & everything in between ☕</div>
+</div>
+<script>
+const data=[
+["Decorate a notebook","creative","Pick a theme and decorate one page with stickers, colors, or little doodles.","easy"],
+["Build a miniature","creative","Work on a tiny room, shop, garden, or scene. Take your time with the details.","spicy"],
+["Try air-dry clay","creative","Make a tiny dish, charm, trinket, or sculpture.","medium"],
+["Bedazzle something","creative","Add a little sparkle to a notebook, case, or accessory you already own.","medium"],
+["Color for a while","cozy","Put on a playlist and color without worrying about making it perfect.","easy"],
+["Have a self-care night","cozy","Set up a cozy space, do your favorite gentle skincare, and relax.","easy"],
+["Try a new nail-art design","creative","Choose a simple design and practice it on paper or a nail wheel first.","medium"],
+["Organize your jewelry","productive","Sort pieces into little groups and make your favorite items easy to find.","easy"],
+["Make a new playlist","cozy","Create a playlist for a specific mood, season, or imaginary movie scene.","easy"],
+["Clean up your camera roll","productive","Make a few albums and save your favorite memories.","medium"],
+["Make a new recipe","creative","Choose something simple and make it with help from an adult if needed.","spicy"],
+["Create a Pinterest board","cozy","Collect ideas for a theme like a cozy room, crafts, or winter afternoons.","easy"],
+["Plan outfits for fun","creative","Put together a few outfits from clothes you already have.","medium"],
+["Refresh one small space","productive","Tidy one shelf, drawer, or corner and make it feel fresh.","medium"],
+["Make a mini vision board","creative","Collect words, colors, and pictures that represent things you want to learn or experience.","medium"],
+["Write a letter to future you","cozy","Write about what you're enjoying lately and what you're looking forward to.","easy"],
+["Learn a tiny new skill","productive","Try a simple drawing trick, paper fold, craft technique, or new word.","spicy"]
+];
+let current=null, favorites=JSON.parse(localStorage.getItem("cozyFavs")||"[]"), bucket=JSON.parse(localStorage.getItem("cozyBucket")||'["Try a new craft","Make a seasonal playlist","Decorate a journal page"]'), history=JSON.parse(localStorage.getItem("cozyHistory")||"[]"), seconds=1500, timer=null;
+const $=id=>document.getElementById(id);
+function drawActivities(){ $("count").textContent=data.length+" ideas"; $("activities").innerHTML=data.map((a,i)=>`<div class="tile"><strong>${a[0]}</strong><p>${a[2]}</p><span class="chip">${a[1]}</span> <button class="ghost" onclick="choose(${i})">Choose</button></div>`).join("");}
+function choose(i){current=data[i];$("chosen").textContent=current[0];$("description").textContent=current[2];history.unshift(current[0]);history=history.slice(0,8);localStorage.setItem("cozyHistory",JSON.stringify(history));drawHistory();}
+function pick(){let mood=$("mood").value,level=$("level").value;let options=data.map((a,i)=>({...a,i})).filter(a=>(mood==="any"||a[1]===mood)&&(level==="spicy"||level==="medium"||a[3]==="easy"||level==="easy"));if(!options.length)options=data.map((a,i)=>({...a,i}));choose(options[Math.floor(Math.random()*options.length)].i);}
+function drawFavorites(){$("favorites").innerHTML=favorites.length?favorites.map(x=>`<span class="chip">${x}</span>`).join(""):'<span class="muted">Nothing saved yet.</span>';}
+function drawBucket(){$("bucket").innerHTML=bucket.length?bucket.map((x,i)=>`<label class="check"><input type="checkbox" onchange="toggleBucket(${i},this.checked)"> <span>${x}</span><button class="ghost" style="margin-left:auto;padding:5px 9px" onclick="removeBucket(${i})">×</button></label>`).join(""):'<span class="muted">Add an idea above to start your list.</span>';}
+function toggleBucket(i,v){if(v)bucket.splice(i,1);localStorage.setItem("cozyBucket",JSON.stringify(bucket));drawBucket();}
+function removeBucket(i){bucket.splice(i,1);localStorage.setItem("cozyBucket",JSON.stringify(bucket));drawBucket();}
+function drawHistory(){$("history").innerHTML=history.length?history.map(x=>`<li>${x}</li>`).join(""):'<li class="muted">Your activity history will show up here.</li>';}
+$("pick").onclick=pick;$("again").onclick=pick;
+$("challenge").onclick=()=>{let c=["Put on a 3-song playlist and tidy one tiny area.","Use only three colors for your next creative project.","Make something small using supplies you already have.","Spend 15 minutes doing one thing without multitasking.","Take a photo of five little details you like today."];$("chosen").textContent="A little challenge";$("description").textContent=c[Math.floor(Math.random()*c.length)];};
+$("focus").onclick=()=>{let c=["The Pomodoro method: focus for 25 minutes, then take a break.","The 10-minute start: begin for just 10 minutes.","One-task mode: choose one thing and ignore the rest for a bit.","Cozy reset: tidy your space for 5 minutes, then begin."];$("chosen").textContent="Your focus method";$("description").textContent=c[Math.floor(Math.random()*c.length)];};
+$("favorite").onclick=()=>{if(!current){$("description").textContent="Pick an activity first, then save it here.";return}if(!favorites.includes(current[0]))favorites.push(current[0]);localStorage.setItem("cozyFavs",JSON.stringify(favorites));drawFavorites();};
+$("addItem").onclick=()=>{let v=$("newItem").value.trim();if(v){bucket.push(v);localStorage.setItem("cozyBucket",JSON.stringify(bucket));$("newItem").value="";drawBucket();}};
+document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{seconds=Number(b.dataset.min)*60;updateClock();});
+function updateClock(){$("clock").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");}
+$("start").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("start").textContent="Resume";return} $("start").textContent="Pause";timer=setInterval(()=>{seconds--;updateClock();if(seconds<=0){clearInterval(timer);timer=null;$("start").textContent="Start";}},1000);};
+$("reset").onclick=()=>{clearInterval(timer);timer=null;seconds=1500;$("start").textContent="Start";updateClock();};
+drawActivities();drawFavorites();drawBucket();drawHistory();updateClock();
+</script>
+</body></html>
