@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3ecdf">
+<title>The Cozy Project — What Will Fate Choose?</title>
+<style>
+:root{--paper:#f6f0e6;--cream:#fffaf2;--sand:#e9dece;--tan:#d5c2aa;--brown:#604a39;--muted:#927d68;--deep:#463528;--sage:#879078;--line:#dfd1bf;--shadow:0 12px 35px #624b3212}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--brown);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+button,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:920px;margin:auto;padding:24px 18px 60px}
+header{text-align:center;padding:28px 12px 20px}
+.eyebrow{font:11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(35px,7vw,62px);font-weight:400;line-height:1.04;letter-spacing:-1.8px;margin:12px 0;color:var(--deep)}
+.subtitle{font-style:italic;color:var(--muted);font-size:16px}
+.hero{height:210px;border-radius:18px;margin:24px auto 0;max-width:780px;overflow:hidden;background:linear-gradient(110deg,#b9a48c99,#76614c44),url('https://images.unsplash.com/photo-1455390582262-044cdea277a8?auto=format&fit=crop&w=1500&q=85') center 52%/cover;position:relative}
+.hero:after{content:"a slower kind of afternoon";position:absolute;bottom:17px;right:20px;color:#fffaf2;text-shadow:0 2px 8px #302318;font-style:italic;font-size:20px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:var(--shadow)}
+h2{font-size:22px;font-weight:400;margin:0 0 5px;color:var(--deep)}
+.small{font:13px Arial,sans-serif;color:var(--muted)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{border:1px solid var(--tan);background:transparent;color:var(--brown);padding:9px 15px;border-radius:99px;font:13px Arial,sans-serif;transition:.15s}
+.pill.active,.primary{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.primary{border:0;border-radius:12px;padding:15px 20px;font:13px Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;width:100%;margin-top:18px}
+.primary:hover{background:var(--deep)}.secondary{border:1px solid var(--tan);border-radius:10px;background:transparent;color:var(--brown);padding:9px 12px;font:12px Arial,sans-serif}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #eee4d7}
+.setting-row:last-child{border:0}.toggle{accent-color:var(--brown);width:18px;height:18px}
+.result{display:none;background:#eee5d8;border:1px solid var(--tan);border-radius:16px;padding:22px;margin-top:18px}
+.result.show{display:block}.result-title{text-align:center;padding:5px 0 16px}.result-title h2{font-size:32px}
+.tag{font:10px Arial,sans-serif;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.result-item{padding:13px 0;border-top:1px solid #d8c8b5}
+.item-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font:10px Arial,sans-serif;letter-spacing:1.3px;color:var(--muted);text-transform:uppercase}
+.item-value{font-size:17px;margin-top:5px}.reroll{border:0;background:transparent;color:#826b53;font:12px Arial,sans-serif;padding:5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.actions button{flex:1}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.tab{background:#eee5d8;border:1px solid var(--line);padding:11px 5px;border-radius:10px;color:var(--brown);font:12px Arial,sans-serif}
+.tab.active{background:var(--brown);color:white}
+.panel{display:none}.panel.active{display:block}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee4d7;font-size:15px}
+.list-row:last-child{border:0}.list-row label{display:flex;align-items:center;gap:9px}
+.list-row input{accent-color:var(--brown)}
+.timer{text-align:center;background:#eee5d8;border-radius:14px;padding:20px;margin-top:14px}
+.timer-display{font-size:46px;font-variant-numeric:tabular-nums;color:var(--deep)}
+footer{text-align:center;color:var(--muted);font-style:italic;font-size:14px;padding:22px}
+.note{font:12px Arial,sans-serif;color:var(--muted);line-height:1.6}
+@media(min-width:700px){.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.hero{height:260px}.card{padding:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">a little space for yourself</div>
+  <h1>The Cozy Project</h1>
+  <div class="subtitle">What will fate choose? ♡</div>
+  <div class="hero" role="img" aria-label="A cozy creative afternoon"></div>
+  <p class="subtitle">Less scrolling, more making. Let a little randomness plan your day.</p>
+</header>
+
+<section class="card">
+  <div class="settings-grid">
+    <div>
+      <h2>01. Set your mood</h2><div class="small">What kind of day are we having?</div>
+      <div class="pills" id="moods">
+        <button class="pill active" data-value="Any mood">Any mood</button><button class="pill" data-value="Cozy">Cozy</button><button class="pill" data-value="Creative">Creative</button><button class="pill" data-value="Productive">Productive</button>
+      </div>
+    </div>
+    <div>
+      <h2>02. Pick your difficulty</h2><div class="small">How much of a challenge sounds good?</div>
+      <div class="pills" id="levels">
+        <button class="pill active" data-value="Easy">Easy</button><button class="pill" data-value="Medium">Medium</button><button class="pill" data-value="Spicy">Spicy</button>
+      </div>
+    </div>
+  </div>
+  <div class="setting-row" style="margin-top:18px"><div><strong>No-repeat mode</strong><div class="small">Avoid the last activity when you spin again.</div></div><input class="toggle" id="noRepeat" type="checkbox" checked></div>
+  <button class="primary" id="spin">✧ Let fate choose ✧</button>
+  <div class="result" id="result" aria-live="polite">
+    <div class="result-title"><div class="tag">the universe has decided</div><h2 id="activityName">Coloring</h2><div class="small" id="activityType">Creative</div></div>
+    <div id="resultItems"></div>
+    <div class="actions"><button class="secondary" id="favoriteBtn">♡ Save favorite</button><button class="secondary" id="bucketBtn">＋ Add to bucket list</button></div>
+    <button class="primary" id="spinAgain">Spin again</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>03. Your little hobby journal</h2>
+  <div class="tabs">
+    <button class="tab active" data-tab="bucket">Bucket list</button>
+    <button class="tab" data-tab="favorites">Favorites</button>
+    <button class="tab" data-tab="history">History</button>
+  </div>
+  <div class="panel active" id="bucket"></div>
+  <div class="panel" id="favorites"></div>
+  <div class="panel" id="history"></div>
+</section>
+
+<section class="card">
+  <h2>04. A little focus time</h2><div class="small">Use the timer for your chosen project, or start a fresh focus session.</div>
+  <div class="pills" id="timerChoices">
+    <button class="pill" data-min="15">15 min</button><button class="pill active" data-min="25">25 min</button><button class="pill" data-min="30">30 min</button><button class="pill" data-min="45">45 min</button>
+  </div>
+  <div class="timer"><div class="tag">your cozy focus session</div><div class="timer-display" id="timerDisplay">25:00</div><div class="actions" style="justify-content:center"><button class="secondary" id="timerStart">Start</button><button class="secondary" id="timerReset">Reset</button></div></div>
+  <p class="note">Focus methods are suggestions, not rules. Take breaks whenever you need them.</p>
+</section>
+<footer>“A little progress is still progress.”<br>made for slow days & little adventures ♡</footer>
+</div>
+<script>
+const activities=[
+{name:"Nail art",type:"Beauty",moods:["Creative","Cozy"],amount:["Design 5 nails","Create a complete themed set","Try a nail art technique you've never used"]},
+{name:"Coloring",type:"Creative",moods:["Creative","Cozy"],amount:["Complete one coloring page","Experiment with a new color palette","Finish one section of a coloring book"]},
+{name:"Bedazzling",type:"DIY",moods:["Creative","Cozy"],amount:["Decorate one small object","Create a sparkly accessory","Make a gem design using a theme"]},
+{name:"Air-dry clay",type:"DIY",moods:["Creative","Cozy"],amount:["Make a tiny trinket dish","Create three little charms","Make a miniature figurine"]},
+{name:"Miniature building",type:"DIY",moods:["Creative","Cozy"],amount:["Build one section of a miniature room","Assemble a miniature accessory","Decorate a tiny room"]},
+{name:"Notebook decorating",type:"Creative",moods:["Creative","Productive"],amount:["Decorate three notebook pages","Make a themed cover","Create a scrapbook-style journal spread"]},
+{name:"Self-care night",type:"Beauty",moods:["Cozy"],amount:["Have a full relaxing pamper session","Organize your self-care products","Create a cozy evening routine"]},
+{name:"Organize your jewelry",type:"Productive",moods:["Productive","Cozy"],amount:["Organize your everyday jewelry","Sort jewelry into categories","Create a little jewelry display"]},
+{name:"Make a playlist",type:"Productive",moods:["Productive","Cozy"],amount:["Create a 20-song playlist","Make a playlist for a specific mood","Discover five new songs"]},
+{name:"Camera roll cleanup",type:"Productive",moods:["Productive"],amount:["Organize your screenshots","Create three photo albums","Sort a section of your camera roll"]},
+{name:"Try a new recipe",type:"Productive",moods:["Productive","Creative"],amount:["Make a new snack","Try one new simple recipe","Prepare a new dish"]},
+{name:"Pinterest inspiration board",type:"Productive",moods:["Productive","Creative"],amount:["Create a board with 30 pins","Make a dream bedroom board","Create a board for a new hobby"]},
+{name:"Outfit styling",type:"Productive",moods:["Productive","Creative"],amount:["Style three outfits","Create an outfit around a random color","Make a mini outfit lookbook"]},
+{name:"Closet organization",type:"Productive",moods:["Productive"],amount:["Organize one section","Sort your accessories","Refresh your clothing organization"]},
+{name:"Vision board",type:"Productive",moods:["Productive","Creative"],amount:["Create one themed vision board","Collect 20 inspiration pictures","Make a digital mood board"]},
+{name:"Room refresh",type:"Productive",moods:["Productive","Creative"],amount:["Refresh one corner of your room","Rearrange a small display","Decorate one little area"]},
+{name:"Learn something new",type:"Productive",moods:["Productive","Creative"],amount:["Watch a beginner tutorial and practice","Learn five facts about a topic","Practice one new skill"]}
+];
+const challenges={
+Easy:["Put on your favorite playlist.","Use only things you already own.","Take a before-and-after picture.","Make it extra cozy.","Choose a color theme before starting."],
+Medium:["Try a technique you've never used.","Use a random color palette.","Don't look up inspiration until you've started.","Add three tiny details.","Make it different from your usual style."],
+Spicy:["Create something completely outside your usual style.","Use a theme chosen at random.","Finish your project without switching activities.","Try to recreate a Pinterest-inspired look.","Give yourself a creative restriction."]
+};
+const methods=[["Pomodoro","25 minutes of focus followed by a 5-minute break."],["Mini sprint","15 minutes of uninterrupted focus."],["One-song method","Work until three songs have finished."],["Cozy focus","Play soft background music and work at your own pace."],["Phone-free","Put your phone out of reach while you work."],["Body doubling","Work alongside a study-with-me video or virtual focus room."],["5-minute start","Start with just five minutes and see where it takes you."],["Quiet mode","No TV, no scrolling, just you and your project."]];
+const durations=["10 minutes","15 minutes","20 minutes","25 minutes","30 minutes","40 minutes","45 minutes","60 minutes"];
+const $=id=>document.getElementById(id);
+const get=(k,f)=>{try{return JSON.parse(localStorage.getItem("cozy_"+k))??f}catch{return f}};
+const save=(k,v)=>localStorage.setItem("cozy_"+k,JSON.stringify(v));
+let mood="Any mood",level="Easy",current=null,history=get("history",[]),bucket=get("bucket",[]),favorites=get("favorites",[]);
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function setPills(container,callback){$(container).addEventListener("click",e=>{const b=e.target.closest("button[data-value]");if(!b)return;$(container).querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));callback(b.dataset.value)})}
+setPills("moods",v=>mood=v);setPills("levels",v=>level=v);
+function chooseActivity(){let pool=activities.filter(a=>mood==="Any mood"||a.moods.includes(mood));if($("noRepeat").checked&&history.length>0&&pool.length>1)pool=pool.filter(a=>a.name!==history[0]);return pick(pool)}
+function spin(){const a=chooseActivity();current={activity:a,amount:pick(a.amount),challenge:pick(challenges[level]),method:pick(methods),duration:pick(durations)};history.unshift(a.name);history=history.slice(0,30);save("history",history);renderResult();renderLists()}
+function renderResult(){if(!current)return;$("result").classList.add("show");$("activityName").textContent=current.activity.name;$("activityType").textContent=current.activity.type;
+const rows=[["YOUR LITTLE MISSION","amount",current.amount],["YOUR CHALLENGE","challenge",current.challenge],["YOUR FOCUS METHOD","method",current.method[0]+" — "+current.method[1]],["YOUR TIME LIMIT","duration",current.duration]];
+$("resultItems").innerHTML=rows.map(([label,key,value])=>`<div class="result-item"><div class="item-head"><span>${label}</span><button class="reroll" data-reroll="${key}">↻ Reroll</button></div><div class="item-value">${escapeHTML(value)}</div></div>`).join("");
+$("resultItems").querySelectorAll("[data-reroll]").forEach(b=>b.onclick=()=>{const k=b.dataset.reroll;if(k==="amount")current.amount=pick(current.activity.amount);if(k==="challenge")current.challenge=pick(challenges[level]);if(k==="method")current.method=pick(methods);if(k==="duration")current.duration=pick(durations);renderResult()});
+$("favoriteBtn").textContent=favorites.includes(current.activity.name)?"♥ Saved to favorites":"♡ Save favorite";
+$("bucketBtn").textContent=bucket.includes(current.activity.name)?"✓ On your bucket list":"＋ Add to bucket list";
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("spin").onclick=spin;$("spinAgain").onclick=spin;
+$("favoriteBtn").onclick=()=>{if(!current)return;favorites=favorites.includes(current.activity.name)?favorites.filter(x=>x!==current.activity.name):[...favorites,current.activity.name];save("favorites",favorites);renderResult();renderLists()};
+$("bucketBtn").onclick=()=>{if(!current)return;bucket=bucket.includes(current.activity.name)?bucket.filter(x=>x!==current.activity.name):[...bucket,current.activity.name];save("bucket",bucket);renderResult();renderLists()};
+function renderLists(){
+$("bucket").innerHTML=activities.map(a=>`<div class="list-row"><label><input type="checkbox" data-bucket="${escapeHTML(a.name)}" ${bucket.includes(a.name)?"checked":""}><span>${escapeHTML(a.name)}</span></label><span class="small">${a.type}</span></div>`).join("");
+$("favorites").innerHTML=favorites.length?favorites.map(n=>`<div class="list-row"><span>${escapeHTML(n)}</span><button class="secondary" data-unfav="${escapeHTML(n)}">Remove</button></div>`).join(""):'<p class="small">Your favorite activities will appear here. Save one after a spin.</p>';
+$("history").innerHTML=history.length?history.map((n,i)=>`<div class="list-row"><span>${i+1}. ${escapeHTML(n)}</span><span class="small">Recently chosen</span></div>`).join("")+'<button class="secondary" id="clearHistory">Clear history</button>':'<p class="small">Your first fate decision is waiting!</p>';
+$("bucket").querySelectorAll("[data-bucket]").forEach(c=>c.onchange=()=>{bucket=c.checked?[...bucket,c.dataset.bucket]:bucket.filter(x=>x!==c.dataset.bucket);save("bucket",bucket);renderLists();if(current)renderResult()});
+$("favorites").querySelectorAll("[data-unfav]").forEach(b=>b.onclick=()=>{favorites=favorites.filter(x=>x!==b.dataset.unfav);save("favorites",favorites);renderLists();if(current)renderResult()});
+const clear=$("clearHistory");if(clear)clear.onclick=()=>{history=[];save("history",history);renderLists()};
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+renderLists();
+
+let total=1500,remaining=1500,interval=null;
+function displayTimer(){const m=Math.floor(remaining/60),s=remaining%60;$("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+document.querySelectorAll("#timerChoices button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#timerChoices button").forEach(x=>x.classList.toggle("active",x===b));total=Number(b.dataset.min)*60;remaining=total;clearInterval(interval);interval=null;$("timerStart").textContent="Start";displayTimer()});
+$("timerStart").onclick=()=>{if(interval){clearInterval(interval);interval=null;$("timerStart").textContent="Resume";return}if(remaining<=0)remaining=total;$("timerStart").textContent="Pause";interval=setInterval(()=>{remaining--;displayTimer();if(remaining<=0){clearInterval(interval);interval=null;$("timerStart").textContent="Start";document.title="Focus session complete ♡";}},1000)};
+$("timerReset").onclick=()=>{clearInterval(interval);interval=null;remaining=total;$("timerStart").textContent="Start";displayTimer()};
+</script>
+</body></html>
